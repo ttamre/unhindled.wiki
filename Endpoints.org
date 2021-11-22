@@ -1,0 +1,170 @@
+*** Authors
+    - URL: ://service/authors/
+      - GET: retrieve all profiles on the server paginated
+         - page: how many pages
+         - size: how big is a page
+    - URL: ://service/author/{AUTHOR_ID}/
+      - GET: retrieve their profile
+      - POST: update profile
+    - Example query: GET ://service/authors?page=10&size=5 
+      - Gets the 5 authors, authors 45 to 49.
+    - Example: GET ://service/authors/
+      #+BEGIN_SRC json
+[
+      {
+    "type": "authors",
+    "page": 1,
+    "size": 1,
+    "items": [
+        {
+            "username": "user1",
+            "email": "admin@admin.ca",
+            "first_name": "",
+            "last_name": "",
+            "displayName": "user1",
+            "github": null,
+            "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+            "url": "https://unhindled.herokuapp.com/profile/1",
+            "host": "https://unhindled.herokuapp.com/profile/1",
+            "id": "https://unhindled.herokuapp.com/profile/1",
+            "type": "author"
+        },
+        {
+            "username": "authorTest",
+            "email": "",
+            "first_name": "",
+            "last_name": "",
+            "displayName": "authorTest",
+            "github": "",
+            "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+            "url": "https://unhindled.herokuapp.com/profile/5",
+            "host": "https://unhindled.herokuapp.com/profile/5",
+            "id": "https://unhindled.herokuapp.com/profile/5",
+            "type": "author"
+        }
+    ]
+}
+      #+END_SRC
+
+*** Post    
+    - URL: ://service/author/{AUTHOR_ID}/posts/{POST_ID}
+      - GET get the public post
+      - POST update the post (must be authenticated) (Not Implemented Yet)
+      - DELETE remove the post (Not Implemented Yet)
+      - PUT create a post with that post_id (Not Implemented Yet)
+    - Creation URL ://service/author/{AUTHOR_ID}/posts/
+      - GET get recent posts of author (paginated)
+      - POST create a new post (Not Implemented Yet)
+    - Example Format:
+      #+BEGIN_SRC json
+{
+    "type": "posts",
+    "page": 1,
+    "size": 1,
+    "items": [
+        {
+            "ID": "37d3fa93-a58d-4a38-9536-1792e0bacc0d",
+            "author": {
+                "username": "admin",
+                "email": "admin@admin.ca",
+                "first_name": "",
+                "last_name": "",
+                "displayName": "admin",
+                "github": null,
+                "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+                "url": "https://unhindled.herokuapp.com/profile/1",
+                "host": "https://unhindled.herokuapp.com/profile/1",
+                "id": "https://unhindled.herokuapp.com/profile/1",
+                "type": "author"
+            },
+            "contentType": "md",
+            "title": "asdqw",
+            "description": "123",
+            "visibility": "public",
+            "created_on": "2021-11-13T02:18:31.132761-06:00",
+            "type": "post",
+            "source": "https://unhindled.herokuapp.com/admin/articles/37d3fa93-a58d-4a38-9536-1792e0bacc0d",
+            "origin": "https://unhindled.herokuapp.com/admin/articles/37d3fa93-a58d-4a38-9536-1792e0bacc0d"
+        },
+        {
+            "ID": "44e360ca-20e5-4856-b161-91344c7976e0",
+            "author": {
+                "username": "admin",
+                "email": "admin@admin.ca",
+                "first_name": "",
+                "last_name": "",
+                "displayName": "admin",
+                "github": null,
+                "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+                "url": "https://unhindled.herokuapp.com/profile/1",
+                "host": "https://unhindled.herokuapp.com/profile/1",
+                "id": "https://unhindled.herokuapp.com/profile/1",
+                "type": "author"
+            },
+            "contentType": "txt",
+            "title": "123",
+            "description": "awd",
+            "visibility": "public",
+            "created_on": "2021-11-19T20:45:47.540653-06:00",
+            "type": "post",
+            "source": "https://unhindled.herokuapp.com/admin/articles/44e360ca-20e5-4856-b161-91344c7976e0",
+            "origin": "https://unhindled.herokuapp.com/admin/articles/44e360ca-20e5-4856-b161-91344c7976e0"
+        }
+    ]
+}
+#+END_SRC
+*** Comments
+    - URL: ://service/author/{author_id}/posts/{post_id}/comments access
+      - GET get comments of the post
+      - POST if you post an object of "type":"comment", it will add your comment to the post (Not Implemented)
+    - paginated
+      #+BEGIN_SRC json
+{
+    "type": "comments",
+    "page": 2,
+    "size": 2,
+    "post": "https://unhindled.herokuapp.com/admin/articles/44e360ca-20e5-4856-b161-91344c7976e0/comments",
+    "comments": [
+        {
+            "author": {
+                "username": "admin",
+                "email": "admin@admin.ca",
+                "first_name": "",
+                "last_name": "",
+                "displayName": "admin",
+                "github": null,
+                "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+                "url": "https://unhindled.herokuapp.com/profile/1",
+                "host": "https://unhindled.herokuapp.com/profile/1",
+                "id": "https://unhindled.herokuapp.com/profile/1",
+                "type": "author"
+            },
+            "comment": "3",
+            "contentType": "md",
+            "published": "2021-11-21T22:35:30.617098-06:00",
+            "ID": "e9024d02-6824-4ba3-94d3-be0bc20b9909",
+            "type": "comment"
+        },
+        {
+            "author": {
+                "username": "admin",
+                "email": "admin@admin.ca",
+                "first_name": "",
+                "last_name": "",
+                "displayName": "admin",
+                "github": null,
+                "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png",
+                "url": "https://unhindled.herokuapp.com/profile/1",
+                "host": "https://unhindled.herokuapp.com/profile/1",
+                "id": "https://unhindled.herokuapp.com/profile/1",
+                "type": "author"
+            },
+            "comment": "5\r\n",
+            "contentType": "md",
+            "published": "2021-11-21T22:35:33.304800-06:00",
+            "ID": "179fbda0-46a0-4db0-b5f8-bfa36164c39d",
+            "type": "comment"
+        }
+    ]
+}
+      #+END_SRC

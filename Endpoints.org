@@ -168,3 +168,66 @@
     ]
 }
       #+END_SRC
+
+*** Followers (implemented soon)
+    - URL: ://service/author/{author_id}/followers
+      - GET will return a list of author's followers (Not Implemented)
+      #+BEGIN_SRC json
+{
+   "type": "followers",      
+   "items":[
+   {
+        "type":"author",
+        "id":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "url":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "host":"https://unhindled.herokuapp.com/",
+        "displayName":"admin",
+        "github": null,
+        "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png"
+    },
+    {
+        "type":"author",
+        "id":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "url":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "host":"https://unhindled.herokuapp.com/",
+        "displayName":"admin",
+        "github": null,
+        "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png"
+    }]
+}
+
+      #+END_SRC
+    - URL: ://service/author/{author_id}/followers/{foreign_author_id}
+      - GET will check if foreign author follows author (Not Implemented)
+          - 2XX code on success, 4XX if they are not a follower (subject to change)
+      - DELETE will remove foreign author from following author (Not Implemented)
+          - 2XX code on success, 4XX if something went wrong  (subject to change)
+      - PUT will add foreign author as a follower of author (Not Implemented)
+          - 2XX code on success, 4XX if something went wrong (subject to change)
+
+*** FriendRequest (implemented soon)
+    - URL: ://service/author/{author_id_actor}/friend_request/{author_id_object}
+      - POST will add a friend request to actor's inbox so that they can easily follow object (Not Implemented)
+      #+BEGIN_SRC json
+{
+   "type": "follow",      
+    "actor":{
+        "type":"author",
+        "id":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "url":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "host":"https://unhindled.herokuapp.com/",
+        "displayName":"admin",
+        "github": null,
+        "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png"
+    },
+    "object":{
+        "type":"author",
+        "id":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "url":"https://unhindled.herokuapp.com/author/1d698d25ff008f7538453c120f581471",
+        "host":"https://unhindled.herokuapp.com/",
+        "displayName":"admin",
+        "github": null,
+        "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png"
+}
+      #+END_SRC
+

@@ -114,7 +114,7 @@
 }
 #+END_SRC
 *** Comments
-    - URL: ://service/author/{author_id}/posts/{post_id}/comments access
+    - URL: ://service/author/{author_id}/post/{post_id}/comments 
       - GET get comments of the post
       - POST if you post an object of "type":"comment", it will add your comment to the post (Not Implemented)
     - paginated

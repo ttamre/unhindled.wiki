@@ -49,12 +49,12 @@
 *** Post    
     - URL: ://service/author/{AUTHOR_ID}/posts/{POST_ID}
       - GET get the public post
-      - POST update the post (must be authenticated) (Not Implemented Yet)
-      - DELETE remove the post (Not Implemented Yet)
-      - PUT create a post with that post_id (Not Implemented Yet)
+      - POST update the post (must be authenticated)
+      - DELETE remove the post
+      - PUT create a post with that post_id
     - Creation URL ://service/author/{AUTHOR_ID}/posts/
       - GET get recent posts of author (paginated)
-      - POST create a new post (Not Implemented Yet)
+      - POST create a new post
     - Example Format:
       #+BEGIN_SRC json
 {
@@ -229,5 +229,59 @@
         "github": null,
         "profileImage": "https://unhindled.herokuapp.com/media/upload/profile_photos/default.png"
 }
+      #+END_SRC
+
+*** Likes
+    - Send them to the inbox
+    - URL: ://service/author/{author_id}/post/{post_id}/likes
+      - GET a list of likes from other authors on author_id's post post_id
+      - POST: send a like object to {post_id}
+    - URL: ://service/author/{author_id}/post/{post_id}/comments/{comment_id}/likes
+      - GET a list of likes from other authors on author_id's post post_id comment comment_id
+      - POST: send a like object to {comment_id}
+    - Example like object:
+      #+BEGIN_SRC json
+      {
+          "summary": "Lara Croft Likes your post",         
+          "type": "Like",
+          "author":{
+              "type":"author",
+              "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+              "host":"http://127.0.0.1:5454/",
+              "displayName":"Lara Croft",
+              "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+              "github":"http://github.com/laracroft",
+              "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+          },
+          "object":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+     }
+     #+END_SRC
+*** Liked
+    - URL: ://service/author/{author_id}/liked
+      - GET list what public things author_id liked.
+        - It's a list of of likes originating from this author
+    - 7
+    - Example liked object:
+      #+BEGIN_SRC json
+      {
+          "type":"liked",
+          "items":[
+              {
+                  "@context": "https://www.w3.org/ns/activitystreams",
+                  "summary": "Lara Croft Likes your post",         
+                  "type": "Like",
+                  "author":{
+                      "type":"author",
+                      "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                      "host":"http://127.0.0.1:5454/",
+                      "displayName":"Lara Croft",
+                      "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                      "github":"http://github.com/laracroft",
+                      "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+                  },
+                  "object":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+              }
+          ]
+      }
       #+END_SRC
 

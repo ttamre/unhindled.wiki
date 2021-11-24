@@ -169,9 +169,9 @@
 }
       #+END_SRC
 
-*** Followers (implemented soon)
+*** Followers 
     - URL: ://service/author/{author_id}/followers
-      - GET will return a list of author's followers (Not Implemented)
+      - GET will return a list of author's followers 
       #+BEGIN_SRC json
 {
    "type": "followers",      
@@ -198,16 +198,16 @@
 
       #+END_SRC
     - URL: ://service/author/{author_id}/followers/{foreign_author_id}
-      - GET will check if foreign author follows author (Not Implemented)
+      - GET will check if foreign author follows author
           - 2XX code on success, 4XX if they are not a follower (subject to change)
-      - DELETE will remove foreign author from following author (Not Implemented)
+      - DELETE will remove foreign author from following author 
           - 2XX code on success, 4XX if something went wrong  (subject to change)
-      - PUT will add foreign author as a follower of author (Not Implemented)
+      - PUT will add foreign author as a follower of author 
           - 2XX code on success, 4XX if something went wrong (subject to change)
 
-*** FriendRequest (implemented soon)
+*** FriendRequest 
     - URL: ://service/author/{author_id_actor}/friend_request/{author_id_object}
-      - POST will add a friend request to actor's inbox so that they can easily follow object (Not Implemented)
+      - POST will add a friend request to actor's inbox so that they can easily follow object 
       #+BEGIN_SRC json
 {
    "type": "follow",      

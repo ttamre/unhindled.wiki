@@ -55,6 +55,8 @@
     - Creation URL ://service/author/{AUTHOR_ID}/posts/
       - GET get recent posts of author (paginated)
       - POST create a new post
+    - URL: ://service/allposts
+      - GET all public posts
     - Example Format:
       #+BEGIN_SRC json
 {

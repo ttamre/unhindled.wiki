@@ -49,7 +49,7 @@
 *** Post    
     - URL: ://service/author/{AUTHOR_ID}/posts/{POST_ID}
       - GET get the public post
-      - POST update the post (must be authenticated)
+      - POST if object type is comment, and is a valid comment(look at comment section), will add the comment to the post
       - DELETE remove the post
       - PUT create a post with that post_id
     - Creation URL ://service/author/{AUTHOR_ID}/posts/
@@ -118,7 +118,6 @@
 *** Comments
     - URL: ://service/author/{author_id}/post/{post_id}/comments 
       - GET get comments of the post
-      - POST if you post an object of "type":"comment", it will add your comment to the post (Not Implemented)
     - paginated
       #+BEGIN_SRC json
 {
